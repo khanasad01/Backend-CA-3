@@ -22,12 +22,18 @@ app.put("/api/jurnals/:id", (req, res) => {
     res.status(200).send({ message: `Jurnal with id ${jurnalId} updated successfully`, data: updatedJurnal });
 });   
 
+app.get('/', (req, res) => {
+    res.send('Welcome to the Jurnal API');
+})
+
 app.delete("/api/jurnals/:id",(req,res) => {
     const jurnalId= req.params.id;
 console.log(`deleting jurnal with id ${jurnalId}`);
 res.status (200).send({message: `jurnal with id ${jurnalId} deleted successfully`});
+
+});
+
 app.listen(port, () => {
     console.log(`server is running on https://localhost:${port}`)
-});
 });
 
