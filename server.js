@@ -8,34 +8,26 @@ app.post("/api/jurnals", (req, res) => {
     res.status(201).send({ message: "Jurnals received successfully", data: jurnals });
 });
 
-const  jurnals =[
-    {
-    
-        location: "New York",
-        date: "2023-10-01",
-        experince: "Visited the Statue of Liberty and enjoyed a boat ride.",
-        photo: "statue_of_liberty.jpg"
-    },
-];
-
 app.get("/api/jurnals", (req, res) => {
-    res.status(200).send(jurnals);
+    const sampleJurnals = [
+        { id: 1, title: "First Jurnal", content: "This is the content of the first jurnal." },
+        { id: 2, title: "Second Jurnal", content: "This is the content of the second jurnal." }
+    ];
+    res.status(200).send(sampleJurnals);
 });
-const jurnals = [
-    {
-        location: "New York",
-        date:"2023-10-01",
-        tag: "travel",
-        sort:"date","location"
-    }
-];
+app.put("/api/jurnals/:id", (req, res) => {
+    const jurnalId = req.params.id;
+    const updatedJurnal = req.body;
+    console.log(`Updating jurnal with id ${jurnalId}:`, updatedJurnal);
+    res.status(200).send({ message: `Jurnal with id ${jurnalId} updated successfully`, data: updatedJurnal });
+});   
+
+app.delete("/api/jurnals/:id",(req,res) => {
+    const jurnalId= req.params.id;
+console.log(`deleting jurnal with id ${jurnalId}`);
+res.status (200).send({message: `jurnal with id ${jurnalId} deleted successfully`});
 app.listen(port, () => {
-    console.log(`Server is running on http://localhost:${port}`);
+    console.log(`server is running on https://localhost:${port}`)
 });
-    
-
-
-
-
-
+});
 
